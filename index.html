@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot FAQ Portfolio</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  background: #f0efea;
+  color: #1a1a18;
+  line-height: 1.6;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 48px 24px 36px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eaf3de;
+  color: #1D9E75;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1D9E75;
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+.hero h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a1a18;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+@media(max-width:600px){ .hero h1 { font-size: 22px; } }
+.hero-sub {
+  font-size: 14px;
+  color: #5a5a56;
+  max-width: 540px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.hero-stat-num { font-size: 26px; font-weight: 700; color: #1D9E75; }
+.hero-stat-label { font-size: 11px; color: #9a9a94; margin-top: 2px; }
+
+/* ===== MAIN ===== */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.tab {
+  flex: 1;
+  min-width: 90px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: #5a5a56;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+.tab.on { background: #1a1a18; color: #fff; }
+.tab:hover:not(.on) { background: #f0efea; color: #1a1a18; }
+
+.panel { display: none; }
+.panel.on { display: block; }
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+.card-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-title { font-size: 14px; font-weight: 600; color: #1a1a18; }
+
+/* ===== CHAT ===== */
+.chat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media(max-width:620px){ .chat-grid { grid-template-columns: 1fr; } }
+
+.chat-live {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #1D9E75;
+  animation: pulse 2s ease-in-out infinite;
+}
+.lang-tag {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #f7f7f5;
+  color: #9a9a94;
+  font-weight: 500;
+}
+.chat-msgs {
+  height: 300px;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+}
+.chat-msgs::-webkit-scrollbar { width: 4px; }
+.chat-msgs::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 2px; }
+
+.msg { max-width: 88%; }
+.msg.b { align-self: flex-start; }
+.msg.u { align-self: flex-end; }
+.bbl {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.msg.b .bbl { background: #f7f7f5; color: #1a1a18; border-bottom-left-radius: 4px; }
+.msg.u .bbl { background: #1a1a18; color: #fff; border-bottom-right-radius: 4px; }
+
+.qbtns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.qb {
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border: 1px solid rgba(0,0,0,0.13);
+  border-radius: 10px;
+  background: #fff;
+  color: #0c447c;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s;
+}
+.qb:hover { background: #e6f1fb; }
+
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 13px;
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #9a9a94;
+  animation: dotblink 1.3s ease-in-out infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.30s; }
+@keyframes dotblink { 0%,80%,100%{opacity:0.25;transform:scale(0.85)} 40%{opacity:1;transform:scale(1)} }
+
+.chat-bar {
+  padding: 10px 14px;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  display: flex;
+  gap: 8px;
+  background: #fff;
+}
+.chat-bar input {
+  flex: 1;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.13);
+  background: #f7f7f5;
+  color: #1a1a18;
+  font-family: inherit;
+  outline: none;
+}
+.chat-bar input:focus { border-color: #1D9E75; }
+.chat-bar button {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  background: #1a1a18;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chat-bar button:hover { opacity: 0.8; }
+.chat-note {
+  font-size: 12px;
+  color: #9a9a94;
+  text-align: center;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* ===== FAQ ===== */
+.faq-list { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+.faq-item {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.faq-q {
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.faq-q:hover { background: #f7f7f5; }
+.fcat {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+.cb { background: #e6f1fb; color: #0c447c; }
+.ca { background: #faeeda; color: #633806; }
+.cs { background: #fbeaf0; color: #72243e; }
+.ct { background: #eaf3de; color: #27500a; }
+.faq-qt { font-size: 13.5px; color: #1a1a18; flex: 1; }
+.faq-arr { color: #9a9a94; font-size: 11px; transition: transform 0.2s; flex-shrink: 0; }
+.faq-arr.open { transform: rotate(90deg); }
+.faq-ans {
+  display: none;
+  padding: 12px 16px 14px;
+  font-size: 13px;
+  color: #5a5a56;
+  line-height: 1.72;
+  border-top: 1px solid rgba(0,0,0,0.07);
+  background: #f7f7f5;
+}
+.faq-ans.open { display: block; }
+.fdb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.fdb span { font-size: 11px; color: #9a9a94; }
+.fdb button {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: #fff;
+  color: #5a5a56;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fdb button:hover { background: #eaf3de; color: #27500a; border-color: #1D9E75; }
+.fdb button.voted { background: #eaf3de; color: #27500a; border-color: #1D9E75; }
+
+/* ===== SCENARIO ===== */
+.scenario-note {
+  padding: 14px 20px;
+  background: #f7f7f5;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  font-size: 13px;
+  color: #5a5a56;
+  line-height: 1.65;
+}
+.flow { padding: 20px; display: flex; flex-direction: column; }
+.fnode { display: flex; gap: 12px; align-items: flex-start; }
+.fspine { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.fcirc {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+}
+.fs { background: #e6f1fb; color: #0c447c; }
+.fp { background: #f7f7f5; color: #5a5a56; border: 1px solid rgba(0,0,0,0.12); }
+.fb2 { background: #faeeda; color: #633806; }
+.fok { background: #eaf3de; color: #27500a; }
+.fline { width: 1px; background: rgba(0,0,0,0.1); flex: 1; min-height: 18px; margin: 3px 0; }
+.fcontent { flex: 1; padding-bottom: 10px; }
+.flabel { font-size: 13.5px; font-weight: 600; color: #1a1a18; margin-bottom: 3px; }
+.fdesc { font-size: 12.5px; color: #5a5a56; line-height: 1.55; }
+.branches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.byes { padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; background: #eaf3de; color: #27500a; border: 1px solid #c0dd97; }
+.bno  { padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; background: #fcebeb; color: #791f1f; border: 1px solid #f7c1c1; }
+
+/* ===== LANG ===== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media(max-width:520px){ .stats-row { grid-template-columns: repeat(2, 1fr); } }
+.stile {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.st-lbl { font-size: 11px; color: #9a9a94; margin-bottom: 4px; }
+.st-val { font-size: 24px; font-weight: 700; color: #1a1a18; }
+.st-note { font-size: 11px; color: #1D9E75; margin-top: 3px; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  padding: 10px 16px; text-align: left;
+  font-size: 11px; font-weight: 600; color: #9a9a94;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  background: #f7f7f5; letter-spacing: 0.04em;
+}
+td { padding: 12px 16px; border-bottom: 1px solid rgba(0,0,0,0.06); color: #1a1a18; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f7f7f5; }
+.pill { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 10px; }
+.pdone { background: #eaf3de; color: #27500a; }
+.pwip  { background: #faeeda; color: #633806; }
+.pplan { background: #f7f7f5; color: #9a9a94; border: 1px solid rgba(0,0,0,0.1); }
+.pbar { height: 5px; border-radius: 3px; background: #f0efea; margin-top: 4px; }
+.pfill { height: 100%; border-radius: 3px; background: #1D9E75; }
+
+/* ===== PROCESS ===== */
+.section-h { font-size: 18px; font-weight: 700; color: #1a1a18; margin-bottom: 4px; }
+.section-s { font-size: 13px; color: #5a5a56; margin-bottom: 20px; }
+.proc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+@media(max-width:620px){ .proc-grid { grid-template-columns: 1fr; } }
+.pcard {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 18px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.pphase { font-size: 11px; font-weight: 700; color: #1D9E75; letter-spacing: 0.07em; margin-bottom: 8px; }
+.ptitle { font-size: 14px; font-weight: 600; color: #1a1a18; margin-bottom: 6px; }
+.pdesc { font-size: 12.5px; color: #5a5a56; line-height: 1.65; }
+.ptags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.ptag {
+  font-size: 10px; padding: 2px 8px; border-radius: 8px;
+  background: #f0efea; color: #9a9a94;
+  font-weight: 500; border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* ===== SKILLS ===== */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 40px;
+}
+@media(max-width:520px){ .skill-grid { grid-template-columns: 1fr; } }
+.skcard {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.skicon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.sib { background: #e6f1fb; }
+.sig { background: #eaf3de; }
+.sia { background: #faeeda; }
+.sip { background: #fbeaf0; }
+.skname { font-size: 13px; font-weight: 600; color: #1a1a18; margin-bottom: 2px; }
+.skdesc { font-size: 12px; color: #5a5a56; line-height: 1.5; }
+.sklvl { display: flex; gap: 3px; margin-top: 6px; }
+.slv { width: 18px; height: 4px; border-radius: 2px; }
+.slv.on { background: #1D9E75; }
+.slv.off { background: #f0efea; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 28px 16px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  font-size: 12px;
+  color: #9a9a94;
+  background: #fff;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span class="hero-dot"></span>ポートフォリオ制作サンプル</div>
+  <h1>多言語対応 AI チャットボット<br>FAQ・シナリオ設計</h1>
+  <p class="hero-sub">GPT-4 x DeepL を活用した顧客サポート自動化ソリューション。<br>EC・SaaS 業種向け FAQ コンテンツとシナリオフローのデモです。</p>
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">78%</div><div class="hero-stat-label">自己解決率（目標値）</div></div>
+    <div><div class="hero-stat-num">142件</div><div class="hero-stat-label">FAQ コンテンツ数</div></div>
+    <div><div class="hero-stat-num">6言語</div><div class="hero-stat-label">多言語対応</div></div>
+    <div><div class="hero-stat-num">1.2s</div><div class="hero-stat-label">平均応答時間</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab on" onclick="sw('chat',this)">&#128172; チャットデモ</button>
+    <button class="tab" onclick="sw('faq',this)">&#128203; FAQ</button>
+    <button class="tab" onclick="sw('scenario',this)">&#128260; シナリオ</button>
+    <button class="tab" onclick="sw('lang',this)">&#127758; 多言語対応</button>
+  </div>
+
+  <!-- CHAT PANEL -->
+  <div class="panel on" id="p-chat">
+    <div class="chat-grid">
+
+      <!-- JA -->
+      <div class="card">
+        <div class="card-head">
+          <div class="chat-live"></div>
+          <span class="card-title">サポート Bot</span>
+          <span class="lang-tag">&#127471;&#127477; 日本語</span>
+        </div>
+        <div class="chat-msgs" id="cm-ja">
+          <div class="msg b">
+            <div class="bbl">こんにちは！ご質問はお気軽にどうぞ。よくあるお問い合わせはボタンからも選べます。</div>
+            <div class="qbtns">
+              <button class="qb" onclick="send('ja','返金・返品について')">返金・返品</button>
+              <button class="qb" onclick="send('ja','パスワードを忘れた')">パスワード忘れ</button>
+              <button class="qb" onclick="send('ja','配送状況を確認したい')">配送確認</button>
+            </div>
+          </div>
+        </div>
+        <div class="chat-bar">
+          <input type="text" id="ci-ja" placeholder="メッセージを入力…" onkeydown="if(event.key==='Enter'){send('ja',this.value)}">
+          <button onclick="send('ja',document.getElementById('ci-ja').value)">送信</button>
+        </div>
+      </div>
+
+      <!-- EN -->
+      <div class="card">
+        <div class="card-head">
+          <div class="chat-live"></div>
+          <span class="card-title">Support Bot</span>
+          <span class="lang-tag">&#127482;&#127480; English</span>
+        </div>
+        <div class="chat-msgs" id="cm-en">
+          <div class="msg b">
+            <div class="bbl">Hello! How can I help you today? Choose from common topics below.</div>
+            <div class="qbtns">
+              <button class="qb" onclick="send('en','Refund and Returns')">Refund &amp; Returns</button>
+              <button class="qb" onclick="send('en','Forgot my password')">Forgot password</button>
+              <button class="qb" onclick="send('en','Track my order')">Track order</button>
+            </div>
+          </div>
+        </div>
+        <div class="chat-bar">
+          <input type="text" id="ci-en" placeholder="Type a message…" onkeydown="if(event.key==='Enter'){send('en',this.value)}">
+          <button onclick="send('en',document.getElementById('ci-en').value)">Send</button>
+        </div>
+      </div>
+
+    </div>
+    <p class="chat-note">※ このデモは GPT-4 の応答ロジックを模した静的シミュレーションです。本番実装時は API と接続しリアルタイム応答に切り替えます。</p>
+  </div>
+
+  <!-- FAQ PANEL -->
+  <div class="panel" id="p-faq">
+    <div class="card">
+      <div class="card-head" style="justify-content:space-between;">
+        <span class="card-title">FAQ コンテンツ一覧</span>
+        <span style="font-size:12px;color:#9a9a94;">クリックで回答を展開</span>
+      </div>
+      <div class="faq-list" id="faq-root"></div>
+    </div>
+  </div>
+
+  <!-- SCENARIO PANEL -->
+  <div class="panel" id="p-scenario">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">シナリオフロー：返金・返品対応</span>
+        <span style="margin-left:auto;font-size:11px;padding:3px 10px;border-radius:10px;background:#faeeda;color:#633806;font-weight:600;">複雑問い合わせ</span>
+      </div>
+      <div class="scenario-note">複雑な問い合わせに対し、ユーザーを段階的に誘導して自己解決率を高めるシナリオ設計のサンプルです。条件分岐により適切な回答ルートへ自動振り分けします。</div>
+      <div class="flow" id="flow-root"></div>
+    </div>
+  </div>
+
+  <!-- LANG PANEL -->
+  <div class="panel" id="p-lang">
+    <div class="stats-row">
+      <div class="stile"><div class="st-lbl">対応言語数</div><div class="st-val">6</div><div class="st-note">+中国語 追加予定</div></div>
+      <div class="stile"><div class="st-lbl">FAQ 総数</div><div class="st-val">142</div><div class="st-note">全言語翻訳済</div></div>
+      <div class="stile"><div class="st-lbl">自己解決率</div><div class="st-val">78%</div><div class="st-note">導入前比 +23pt</div></div>
+      <div class="stile"><div class="st-lbl">平均応答時間</div><div class="st-val">1.2s</div><div class="st-note">人対応比 96%削減</div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">多言語対応状況</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>言語</th><th>翻訳ツール</th><th>FAQ 数</th><th>進捗</th><th>ステータス</th></tr></thead>
+          <tbody id="lang-root"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div style="padding:32px 0 0;">
+    <div class="section-h">制作プロセス</div>
+    <div class="section-s">FAQ・シナリオ作成にあたり、以下の 3 フェーズで進行します</div>
+    <div class="proc-grid">
+      <div class="pcard">
+        <div class="pphase">PHASE 01</div>
+        <div class="ptitle">データ分析・FAQ 抽出</div>
+        <div class="pdesc">既存の顧客問い合わせデータを GPT-4 で分析。頻出トピックを自動分類し、優先度の高い FAQ を効率的に特定します。</div>
+        <div class="ptags"><span class="ptag">GPT-4</span><span class="ptag">クラスタリング</span><span class="ptag">優先度付け</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pphase">PHASE 02</div>
+        <div class="ptitle">コンテンツ作成・最適化</div>
+        <div class="pdesc">ユーザー視点での回答文を GPT-4 で生成。論理構造・読みやすさ・自己解決率を最大化するよう、人手でレビュー・調整します。</div>
+        <div class="ptags"><span class="ptag">GPT-4</span><span class="ptag">UX ライティング</span><span class="ptag">品質レビュー</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pphase">PHASE 03</div>
+        <div class="ptitle">多言語展開・品質管理</div>
+        <div class="pdesc">DeepL Pro で一次翻訳後、GPT-4 でニュアンスと文化的適切さを検証。最終的に人間のレビューを経てリリースします。</div>
+        <div class="ptags"><span class="ptag">DeepL Pro</span><span class="ptag">GPT-4 校正</span><span class="ptag">品質管理</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div>
+    <div class="section-h">スキル・使用ツール</div>
+    <div class="section-s">本案件に対応するスキルセット</div>
+    <div class="skill-grid">
+      <div class="skcard"><div class="skicon sib">&#129302;</div><div><div class="skname">ChatGPT (GPT-4) 活用</div><div class="skdesc">プロンプト設計・FAQ 自動生成・シナリオ最適化・翻訳品質検証</div><div class="sklvl"><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div></div></div></div>
+      <div class="skcard"><div class="skicon sig">&#127760;</div><div><div class="skname">DeepL / 翻訳ツール</div><div class="skdesc">DeepL Pro API・用語集管理・多言語一貫性チェック</div><div class="sklvl"><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv off"></div></div></div></div>
+      <div class="skcard"><div class="skicon sia">&#128260;</div><div><div class="skname">シナリオ・フロー設計</div><div class="skdesc">条件分岐設計・エスカレーションフロー・UX ライティング</div><div class="sklvl"><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div></div></div></div>
+      <div class="skcard"><div class="skicon sip">&#128202;</div><div><div class="skname">論理的思考・構成力</div><div class="skdesc">問い合わせデータ分析・FAQ 優先度設計・KPI 設定と効果測定</div><div class="sklvl"><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv on"></div><div class="slv off"></div></div></div></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<footer>
+  <p>多言語対応 AI チャットボット FAQ・シナリオ設計 — ポートフォリオ制作サンプル</p>
+  <p style="margin-top:4px;">GPT-4 x DeepL を活用した顧客サポート自動化ソリューション</p>
+</footer>
+
+<script>
+// ===== TAB SWITCH =====
+function sw(id, btn) {
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('on');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('on');
+  btn.classList.add('on');
+  document.getElementById('p-' + id).classList.add('on');
+}
+
+// ===== CHAT =====
+var replies = {
+  ja: {
+    'returning': '返品は購入から30日以内が対象です。\n\n1. 注文番号をご確認\n2. マイページから「返品申請」\n3. 返品ラベルをメールでお送りします\n\nご注文番号を教えていただけますか？',
+    'password': 'パスワードのリセット手順をご案内します。\n\nログイン画面の「パスワードを忘れた方」をクリックし、登録メールアドレスを入力してください。数分以内にリセットリンクが届きます。\n\nメールが届かない場合は迷惑メールフォルダをご確認ください。',
+    'shipping': '発送完了メールの追跡番号から配送状況を確認できます。\n\nまたはマイページ→「注文履歴」からリアルタイムで確認可能です。\n\nご注文番号はお手元にありますか？',
+    'default': 'ご質問ありがとうございます。内容を確認するため、もう少し詳しく教えていただけますか？\n\n・お問い合わせの種類（注文・アカウント・商品など）\n・ご注文番号（お持ちの場合）'
+  },
+  en: {
+    'returning': 'Returns are accepted within 30 days of purchase.\n\n1. Check your order number\n2. Submit a return request from My Account\n3. We will email you a prepaid return label\n\nCould you share your order number?',
+    'password': 'Here is how to reset your password:\n\nClick Forgot password on the login page and enter your registered email. You will receive a reset link within a few minutes.\n\nCheck your spam folder if you do not see the email.',
+    'shipping': 'You can track your order using the tracking number in your shipping confirmation email.\n\nOr visit My Account then Order History for real-time updates.\n\nDo you have your order number handy?',
+    'default': 'Thanks for reaching out! To help you better, could you tell me:\n\n- Topic (order, account, product, etc.)\n- Order number if you have one'
+  }
+};
+
+function getReplyKey(lang, text) {
+  var t = text.toLowerCase();
+  if (lang === 'ja') {
+    if (t.indexOf('返金') >= 0 || t.indexOf('返品') >= 0) return 'returning';
+    if (t.indexOf('パスワード') >= 0) return 'password';
+    if (t.indexOf('配送') >= 0 || t.indexOf('追跡') >= 0) return 'shipping';
+  } else {
+    if (t.indexOf('refund') >= 0 || t.indexOf('return') >= 0) return 'returning';
+    if (t.indexOf('password') >= 0) return 'password';
+    if (t.indexOf('track') >= 0 || t.indexOf('order') >= 0 || t.indexOf('shipping') >= 0) return 'shipping';
+  }
+  return 'default';
+}
+
+function addBubble(lang, role, text) {
+  var box = document.getElementById('cm-' + lang);
+  var d = document.createElement('div');
+  d.className = 'msg ' + (role === 'bot' ? 'b' : 'u');
+  var safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  d.innerHTML = '<div class="bbl">' + safe + '</div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addTyping(lang) {
+  var box = document.getElementById('cm-' + lang);
+  var d = document.createElement('div');
+  d.className = 'msg b';
+  d.id = 'ty-' + lang;
+  d.innerHTML = '<div class="bbl"><div class="typing-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function send(lang, text) {
+  text = (text || '').replace(/^\s+|\s+$/g, '');
+  if (!text) return;
+  var inp = document.getElementById('ci-' + lang);
+  if (inp) inp.value = '';
+  addBubble(lang, 'user', text);
+  addTyping(lang);
+  setTimeout(function() {
+    var ty = document.getElementById('ty-' + lang);
+    if (ty) ty.parentNode.removeChild(ty);
+    var key = getReplyKey(lang, text);
+    addBubble(lang, 'bot', replies[lang][key]);
+  }, 900);
+}
+
+// ===== FAQ =====
+var faqs = [
+  { cat:'cb', lbl:'請求・返金', q:'注文後にキャンセルはできますか？', a:'注文確定後24時間以内であればキャンセルが可能です。マイページ→「注文履歴」からお手続きください。発送済みの場合はキャンセルできませんが、商品到着後に返品申請が可能です。' },
+  { cat:'cb', lbl:'請求・返金', q:'返金はいつ反映されますか？', a:'返品確認後、3〜5営業日以内に原則、元のお支払い方法へ返金いたします。クレジットカードの場合、ご利用明細への反映にさらに数日かかる場合があります。' },
+  { cat:'ca', lbl:'アカウント', q:'パスワードを忘れてしまいました', a:'ログイン画面の「パスワードを忘れた方」をクリックし、登録メールアドレスを入力してください。リセットメールが届きますので、リンクから新しいパスワードを設定できます。' },
+  { cat:'ca', lbl:'アカウント', q:'メールアドレスを変更したい', a:'マイページ→「アカウント設定」→「メールアドレス変更」から手続きできます。新しいアドレス宛に確認メールが届きますので、リンクをクリックして変更を完了させてください。' },
+  { cat:'cs', lbl:'配送', q:'配送状況を確認する方法は？', a:'発送完了メールに記載の追跡番号を、配送業者のウェブサイトに入力してご確認いただけます。また、マイページ→「注文履歴」からもリアルタイムの配送状況が確認可能です。' },
+  { cat:'cs', lbl:'配送', q:'配送が遅れている場合はどうすればいいですか？', a:'まずマイページの注文履歴から最新の配送状況をご確認ください。「配送中」表示から3営業日以上経過している場合は、お問い合わせフォームよりご連絡ください。' },
+  { cat:'ct', lbl:'技術サポート', q:'アプリが起動しない・クラッシュする', a:'まずアプリを完全に終了し、端末を再起動してください。それでも改善しない場合は、アプリを最新バージョンにアップデートするか、再インストールをお試しください。' },
+  { cat:'ct', lbl:'技術サポート', q:'二段階認証の設定方法を教えてください', a:'マイページ→「セキュリティ設定」→「二段階認証を有効にする」をクリックし、認証アプリでQRコードを読み取ってください。6桁のコードを入力して設定完了です。' }
+];
+
+var faqRoot = document.getElementById('faq-root');
+for (var i = 0; i < faqs.length; i++) {
+  (function(idx) {
+    var f = faqs[idx];
+    var item = document.createElement('div');
+    item.className = 'faq-item';
+    item.innerHTML =
+      '<div class="faq-q" id="fq-' + idx + '">' +
+        '<span class="fcat ' + f.cat + '">' + f.lbl + '</span>' +
+        '<span class="faq-qt">' + f.q + '</span>' +
+        '<span class="faq-arr" id="fa-' + idx + '">&#9658;</span>' +
+      '</div>' +
+      '<div class="faq-ans" id="fan-' + idx + '">' +
+        f.a +
+        '<div class="fdb">' +
+          '<span>この回答は役に立ちましたか？</span>' +
+          '<button id="fby-' + idx + '">&#128077; はい</button>' +
+          '<button id="fbn-' + idx + '">&#128078; いいえ</button>' +
+        '</div>' +
+      '</div>';
+    faqRoot.appendChild(item);
+
+    document.getElementById('fq-' + idx).addEventListener('click', function() {
+      var ans = document.getElementById('fan-' + idx);
+      var arr = document.getElementById('fa-' + idx);
+      var open = ans.classList.toggle('open');
+      if (open) arr.classList.add('open'); else arr.classList.remove('open');
+    });
+    document.getElementById('fby-' + idx).addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.classList.add('voted');
+      document.getElementById('fbn-' + idx).classList.remove('voted');
+      this.closest('.fdb').querySelector('span').textContent = 'フィードバックありがとうございます！';
+    });
+    document.getElementById('fbn-' + idx).addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.classList.add('voted');
+      document.getElementById('fby-' + idx).classList.remove('voted');
+      this.closest('.fdb').querySelector('span').textContent = '改善のためのご意見をありがとうございます。';
+    });
+  })(i);
+}
+
+// ===== FLOW =====
+var nodes = [
+  { t:'s', lbl:'問い合わせ受信', desc:'ユーザーが「返金・返品について」と入力またはボタンを選択' },
+  { t:'p', lbl:'STEP 1 — 注文番号の確認', desc:'「ご注文番号をお教えください」と自動応答し、注文 ID を取得する' },
+  { t:'b', lbl:'STEP 2 — 返品条件の判定', desc:'購入日・商品カテゴリをシステムで自動確認', yes:'30日以内 → 返品受付フローへ', no:'30日超 → 対応不可を丁寧に案内し終了' },
+  { t:'p', lbl:'STEP 3 — 返品方法の案内', desc:'返品ラベルをメールで自動送付。集荷手配オプションを提示する' },
+  { t:'b', lbl:'STEP 4 — 返金方法の選択', desc:'希望する返金方法をユーザーに確認', yes:'元の支払い方法へ返金（3〜5営業日）', no:'ストアクレジットへ変換（即時反映）' },
+  { t:'o', lbl:'完了 — 返金処理を開始', desc:'処理開始をメールで通知。サポートチケットを自動クローズ' }
+];
+var tmap = { s:'fs', p:'fp', b:'fb2', o:'fok' };
+var flowRoot = document.getElementById('flow-root');
+for (var j = 0; j < nodes.length; j++) {
+  var n = nodes[j];
+  var last = j === nodes.length - 1;
+  var extra = '';
+  if (n.t === 'b') {
+    extra = '<div class="branches"><div class="byes">&#10003; ' + n.yes + '</div><div class="bno">&#10007; ' + n.no + '</div></div>';
+  }
+  var nd = document.createElement('div');
+  nd.className = 'fnode';
+  nd.innerHTML =
+    '<div class="fspine">' +
+      '<div class="fcirc ' + (tmap[n.t] || 'fp') + '">' + (j+1) + '</div>' +
+      (last ? '' : '<div class="fline"></div>') +
+    '</div>' +
+    '<div class="fcontent">' +
+      '<div class="flabel">' + n.lbl + '</div>' +
+      '<div class="fdesc">' + n.desc + '</div>' +
+      extra +
+    '</div>';
+  flowRoot.appendChild(nd);
+}
+
+// ===== LANG TABLE =====
+var langs = [
+  { flag:'&#127471;&#127477;', name:'日本語', tool:'GPT-4 ネイティブ', count:142, pct:100, st:'done' },
+  { flag:'&#127482;&#127480;', name:'英語', tool:'GPT-4 ネイティブ', count:142, pct:100, st:'done' },
+  { flag:'&#127472;&#127479;', name:'韓国語', tool:'DeepL Pro', count:142, pct:100, st:'done' },
+  { flag:'&#127464;&#127475;', name:'中国語（簡体字）', tool:'DeepL + GPT-4 校正', count:98, pct:69, st:'wip' },
+  { flag:'&#127466;&#127480;', name:'スペイン語', tool:'DeepL Pro', count:80, pct:56, st:'wip' },
+  { flag:'&#127467;&#127479;', name:'フランス語', tool:'計画中', count:0, pct:0, st:'plan' }
+];
+var plbl = { done:'完了', wip:'作業中', plan:'計画中' };
+var pcls = { done:'pdone', wip:'pwip', plan:'pplan' };
+var langRoot = document.getElementById('lang-root');
+for (var k = 0; k < langs.length; k++) {
+  var l = langs[k];
+  var tr = document.createElement('tr');
+  tr.innerHTML =
+    '<td>' + l.flag + ' ' + l.name + '</td>' +
+    '<td style="color:#5a5a56">' + l.tool + '</td>' +
+    '<td>' + (l.count > 0 ? l.count + '件' : '—') + '</td>' +
+    '<td style="min-width:110px"><div style="font-size:11px;color:#9a9a94;margin-bottom:3px">' + l.pct + '%</div><div class="pbar"><div class="pfill" style="width:' + l.pct + '%"></div></div></td>' +
+    '<td><span class="pill ' + pcls[l.st] + '">' + plbl[l.st] + '</span></td>';
+  langRoot.appendChild(tr);
+}
+</script>
+</body>
+</html>
